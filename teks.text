@@ -1,0 +1,240 @@
+Alur Aplikasi “DompetKu”
+Konsep Aplikasi
+
+DompetKu adalah website manajemen keuangan modern yang membantu pengguna mencatat pemasukan, pengeluaran, target tabungan, dan melihat statistik keuangan secara realtime.
+
+1. Alur Pengguna (User Flow)
+
+A. Pengguna Baru
+User membuka website
+Register akun
+Login ke sistem
+Masuk ke dashboard utama
+
+B. Dashboard
+
+Di dashboard user dapat:
+
+Melihat total saldo
+Melihat total pemasukan
+Melihat total pengeluaran
+Melihat grafik statistik
+Melihat target tabungan
+Melihat riwayat transaksi
+
+C. Input Pemasukan
+Klik menu “Pemasukan”
+Tambah data pemasukan
+Isi:
+kategori
+jumlah
+tanggal
+deskripsi
+Simpan data
+Saldo otomatis bertambah
+
+D. Input Pengeluaran
+Klik menu “Pengeluaran”
+Tambah data pengeluaran
+Isi data transaksi
+Simpan data
+Saldo otomatis berkurang
+
+E. Target Tabungan
+User membuat target tabungan
+Menentukan nominal target
+Sistem menghitung progress tabungan
+Progress tampil dalam bentuk progress bar
+
+F. Laporan
+User membuka menu laporan
+Filter berdasarkan tanggal/bulan
+Export PDF laporan transaksi
+
+2. Struktur Menu Aplikasi
+
+DompetKu
+│
+├── Login
+├── Register
+├── Dashboard
+│
+├── Pemasukan
+│   ├── Tambah
+│   ├── Edit
+│   ├── Hapus
+│
+├── Pengeluaran
+│   ├── Tambah
+│   ├── Edit
+│   ├── Hapus
+│
+├── Target Tabungan
+│
+├── Statistik
+│
+├── Laporan
+│   └── Export PDF
+│
+└── Profile
+
+
+3. ERD (Entity Relationship Diagram)
+
+Tabel Users
+| Field    | Type    |
+| -------- | ------- |
+| id       | bigint  |
+| name     | varchar |
+| email    | varchar |
+| password | varchar |
+
+Tabel Transactions
+| Field     | Type                  |
+| --------- | --------------------- |
+| id        | bigint                |
+| user_id   | bigint                |
+| kategori  | varchar               |
+| jenis     | enum(income, expense) |
+| jumlah    | bigint                |
+| tanggal   | date                  |
+| deskripsi | text                  |
+
+Tabel Saving_Targets
+| Field          | Type    |
+| -------------- | ------- |
+| id             | bigint  |
+| user_id        | bigint  |
+| nama_target    | varchar |
+| target_nominal | bigint  |
+| terkumpul      | bigint  |
+| deadline       | date    |
+
+
+Relasi ERD
+Users
+  |
+  |----< Transactions
+  |
+  |----< Saving_Targets
+
+
+4. Flowchart Sistem
+
+Flowchart Login
+START
+   |
+   v
+Input Email & Password
+   |
+   v
+Validasi Login
+   |
+   +---- Salah ----> Tampilkan Error
+   |
+   +---- Benar ----> Dashboard
+   |
+   v
+END
+
+Flowchart Tambah Transaksi
+START
+   |
+   v
+Pilih Menu Transaksi
+   |
+   v
+Input Data Transaksi
+   |
+   v
+Validasi Data
+   |
+   +---- Tidak Valid ----> Error
+   |
+   +---- Valid ----> Simpan Database
+   |
+   v
+Update Saldo
+   |
+   v
+Tampilkan Data
+   |
+   v
+END
+
+Flowchart Export PDF
+START
+   |
+   v
+Pilih Menu Laporan
+   |
+   v
+Filter Data
+   |
+   v
+Generate PDF
+   |
+   v
+Download PDF
+   |
+   v
+END
+
+
+5. Alur Database
+
+Saat User Menambah Pemasukan
+Input Data
+   ↓
+Masuk ke transactions
+   ↓
+jenis = income
+   ↓
+Saldo bertambah
+
+Saat User Menambah Pengeluaran
+Input Data
+   ↓
+Masuk ke transactions
+   ↓
+jenis = expense
+   ↓
+Saldo berkurang
+
+
+6. Desain UI yang Disarankan
+Warna
+Background: #0F172A
+Purple: #7C3AED
+Blue: #3B82F6
+White: #FFFFFF
+Font
+Inter
+
+Style
+Glassmorphism
+Rounded card
+Sidebar modern
+Statistik card
+Gradient neon
+
+7. Fitur Tambahan Agar Nilai Tinggi
+Bisa Ditambahkan:
+Dark/Light mode
+Notifikasi pengeluaran besar
+Grafik realtime
+Kategori custom
+Upload bukti transaksi
+Multi-user
+Reminder tagihan
+
+8. Teknologi yang Direkomendasikan
+Backend
+Laravel
+Frontend
+Bootstrap
+atau Tailwind CSS
+Grafik
+Chart.js
+Database
+MySQL
